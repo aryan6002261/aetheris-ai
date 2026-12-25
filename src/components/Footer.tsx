@@ -34,6 +34,12 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal }) => {
           <a href="#product" className="hover:text-on-surface transition-colors">
             Product
           </a>
+          <a href="#routing-lab" className="hover:text-on-surface transition-colors">
+            Routing Lab
+          </a>
+          <a href="#trace-studio" className="hover:text-on-surface transition-colors">
+            Trace Studio
+          </a>
           <a href="#case-studies" className="hover:text-on-surface transition-colors">
             Case Studies
           </a>

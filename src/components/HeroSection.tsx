@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
-import { Zap, ShieldCheck, Clock, Cpu } from 'lucide-react';
+import { ArrowDownRight, Zap, ShieldCheck, Clock, Cpu } from 'lucide-react';
 import {
   BINARY_STREAMS,
   CapabilityId,
   HERO_METRICS,
   HERO_WAVE_IMAGE,
 } from '../data/aetherisData';
+import { NeuralLatticeCanvas } from './NeuralLatticeCanvas';
 
 interface HeroSectionProps {
   onGetStarted: () => void;
@@ -57,6 +58,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <div className="absolute inset-0 bg-gradient-to-b from-background/85 via-background/58 to-background" />
       </div>
 
+      {/* Interactive Optical Lattice */}
+      <NeuralLatticeCanvas />
+
       {/* Subtle Floating Binary Sequences (matching Stitch export) */}
       <div
         className="pointer-events-none absolute inset-0 z-10 overflow-hidden select-none"
@@ -84,7 +88,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             execution, and continuous adaptation across your global infrastructure.
           </p>
 
-          <div className="pt-2">
+          <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
               onClick={onGetStarted}
@@ -92,6 +96,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             >
               Get Started
             </button>
+            <a
+              href="#trace-studio"
+              className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-surface-container/75 border border-outline-variant text-on-surface text-[14px] font-medium whitespace-nowrap backdrop-blur-md transition-colors duration-150 hover:border-primary-container/70 hover:bg-surface-container-high"
+            >
+              Replay Live Trace
+              <ArrowDownRight className="w-4 h-4 text-primary-container" aria-hidden="true" />
+            </a>
           </div>
         </div>
       </div>

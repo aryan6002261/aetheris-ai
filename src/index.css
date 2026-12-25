@@ -125,6 +125,67 @@
   animation: modalEnter 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+@keyframes packetFlow {
+  from {
+    stroke-dashoffset: 32;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.72);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+.animate-packet-flow {
+  animation: packetFlow 1.2s linear infinite;
+}
+
+.animate-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulseRing 2s ease-out infinite;
+}
+
+/* Blueprint X-Ray Architectural Inspection Mode */
+body.blueprint-mode {
+  background-image:
+    linear-gradient(to right, rgba(192, 132, 252, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(192, 132, 252, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+body.blueprint-mode main > section {
+  outline: 1px dashed rgba(192, 132, 252, 0.32);
+  outline-offset: -1px;
+}
+
+body.blueprint-mode main > section::before {
+  content: "SECTION · #" attr(id);
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  z-index: 30;
+  font-family: "Source Code Pro", ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(16, 14, 22, 0.92);
+  border: 1px solid rgba(192, 132, 252, 0.48);
+  color: #C084FC;
+  pointer-events: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -133,7 +194,9 @@
   .animate-float-slow,
   .animate-float-reverse,
   .animate-wave-breath,
-  .animate-modal-enter {
+  .animate-modal-enter,
+  .animate-packet-flow,
+  .animate-pulse-ring {
     animation: none !important;
   }
 }

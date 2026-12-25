@@ -1,3 +1,8 @@
+import heroWaveImage from '../assets/images/hero_3d_wave_1798197944942.jpg';
+import architecturePrismImage from '../assets/images/architecture_prism_1798197945886.jpg';
+import caseFinanceImage from '../assets/images/case_finance_arch_1798197946262.jpg';
+import caseLogisticsImage from '../assets/images/case_logistics_aerial_1798197947346.jpg';
+
 export type CapabilityId = 'inference' | 'uptime' | 'runtime' | 'context';
 
 export interface HeroMetric {
@@ -57,10 +62,10 @@ export interface LegalDocument {
   sections: { heading: string; body: string }[];
 }
 
-export const HERO_WAVE_IMAGE = '/src/assets/images/hero_3d_wave_1798197944942.jpg';
-export const ARCHITECTURE_PRISM_IMAGE = '/src/assets/images/architecture_prism_1798197945886.jpg';
-export const CASE_FINANCE_IMAGE = '/src/assets/images/case_finance_arch_1798197946262.jpg';
-export const CASE_LOGISTICS_IMAGE = '/src/assets/images/case_logistics_aerial_1798197947346.jpg';
+export const HERO_WAVE_IMAGE = heroWaveImage;
+export const ARCHITECTURE_PRISM_IMAGE = architecturePrismImage;
+export const CASE_FINANCE_IMAGE = caseFinanceImage;
+export const CASE_LOGISTICS_IMAGE = caseLogisticsImage;
 
 export const BINARY_STREAMS = [
   { text: '01001001 01000001', className: 'hidden sm:block top-[18%] left-[8%] text-primary-container/70 animate-float-slow' },

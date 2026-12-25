@@ -1,23 +1,30 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Layers, Menu, Search, X } from 'lucide-react';
 
 interface NavbarProps {
   activeSection: string;
   signedInEmail: string | null;
+  blueprintMode: boolean;
+  onToggleBlueprint: () => void;
+  onOpenPalette: () => void;
   onOpenSignIn: () => void;
   onSignOut: () => void;
 }
 
 const NAV_LINKS = [
-  { id: 'home', label: 'Home', href: '#home' },
   { id: 'product', label: 'Product', href: '#product' },
-  { id: 'case-studies', label: 'Case Studies', href: '#case-studies' },
+  { id: 'routing-lab', label: 'Routing', href: '#routing-lab' },
+  { id: 'trace-studio', label: 'Trace', href: '#trace-studio' },
+  { id: 'case-studies', label: 'Cases', href: '#case-studies' },
   { id: 'contact', label: 'Contact', href: '#contact' },
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({
   activeSection,
   signedInEmail,
+  blueprintMode,
+  onToggleBlueprint,
+  onOpenPalette,
   onOpenSignIn,
   onSignOut,
 }) => {
@@ -64,7 +71,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </a>
 
           {/* Desktop Navigation Links */}
-          <ul className="hidden md:flex items-center gap-8">
+          <ul className="hidden lg:flex items-center gap-7">
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.id;
               return (
@@ -90,11 +97,37 @@ export const Navbar: React.FC<NavbarProps> = ({
             })}
           </ul>
 
-          {/* Right Action */}
+          {/* Right Controls */}
           <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={onOpenPalette}
+              aria-label="Open command palette"
+              title="Command palette (Ctrl+K / Cmd+K)"
+              className="hidden sm:inline-flex items-center gap-2 px-3 py-2 rounded-full bg-surface-container-low/80 border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-primary-container/60 transition-colors text-[12px] font-mono"
+            >
+              <Search className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>⌘K</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={onToggleBlueprint}
+              aria-pressed={blueprintMode}
+              aria-label="Toggle Blueprint X-Ray overlay"
+              title="Toggle Blueprint X-Ray mode"
+              className={`hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-full border transition-colors ${
+                blueprintMode
+                  ? 'bg-secondary-container border-primary-container text-primary-container'
+                  : 'bg-surface-container-low/80 border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-primary-container/60'
+              }`}
+            >
+              <Layers className="w-4 h-4" aria-hidden="true" />
+            </button>
+
             {signedInEmail ? (
               <div className="hidden sm:flex items-center gap-2">
-                <span className="text-[13px] text-on-surface-variant max-w-[140px] truncate">
+                <span className="text-[13px] text-on-surface-variant max-w-[120px] truncate hidden xl:inline">
                   {signedInEmail}
                 </span>
                 <button
@@ -109,7 +142,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button
                 type="button"
                 onClick={onOpenSignIn}
-                className="hidden sm:inline-flex items-center justify-center px-6 py-2 rounded-full bg-surface-container/70 border border-outline-variant text-on-surface text-[14px] font-medium whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-surface-container-high hover:border-primary-container/60"
+                className="hidden sm:inline-flex items-center justify-center px-5 py-2 rounded-full bg-surface-container/70 border border-outline-variant text-on-surface text-[14px] font-medium whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-surface-container-high hover:border-primary-container/60"
               >
                 Sign In
               </button>
@@ -122,7 +155,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               aria-expanded={menuOpen}
               aria-controls="mobile-nav-drawer"
               onClick={() => setMenuOpen((prev) => !prev)}
-              className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container/70 border border-outline-variant text-on-surface transition-colors duration-150 hover:bg-surface-container-high hover:border-primary-container/60"
+              className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container/70 border border-outline-variant text-on-surface transition-colors duration-150 hover:bg-surface-container-high hover:border-primary-container/60"
             >
               {menuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
@@ -133,7 +166,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         {menuOpen && (
           <div
             id="mobile-nav-drawer"
-            className="md:hidden mt-2.5 p-5 rounded-2xl bg-surface-container/95 backdrop-blur-md border border-outline-variant/85 shadow-xl shadow-black/50 flex flex-col gap-3 animate-modal-enter"
+            className="lg:hidden mt-2.5 p-5 rounded-2xl bg-surface-container/95 backdrop-blur-md border border-outline-variant/85 shadow-xl shadow-black/50 flex flex-col gap-2.5 animate-modal-enter"
           >
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.id;
@@ -152,7 +185,35 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </a>
               );
             })}
-            <div className="pt-3 mt-1 border-t border-outline-variant/60">
+            <div className="flex items-center gap-2 pt-3 mt-1 border-t border-outline-variant/60">
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  onOpenPalette();
+                }}
+                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface text-[13px] font-medium"
+              >
+                <Search className="w-3.5 h-3.5" />
+                Command
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  onToggleBlueprint();
+                }}
+                className={`flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full border text-[13px] font-medium ${
+                  blueprintMode
+                    ? 'bg-secondary-container border-primary-container text-primary-container'
+                    : 'bg-surface-container-low border-outline-variant text-on-surface'
+                }`}
+              >
+                <Layers className="w-3.5 h-3.5" />
+                X-Ray
+              </button>
+            </div>
+            <div className="pt-2">
               {signedInEmail ? (
                 <button
                   type="button"
