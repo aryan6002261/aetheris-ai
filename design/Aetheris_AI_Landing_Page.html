@@ -1,0 +1,341 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aetheris AI — Intelligence Designed To Evolve</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5768143d8235e1f3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFFFFF',
+        'on-primary': '#08080C',
+        'primary-container': '#C084FC',
+        'on-primary-container': '#1A052E',
+        'secondary': '#E879F9',
+        'on-secondary': '#240329',
+        'secondary-container': '#2D1640',
+        'on-secondary-container': '#F0DBFF',
+        'tertiary': '#A855F7',
+        'on-tertiary': '#171717',
+        'background': '#08080C',
+        'on-background': '#F5F2F8',
+        'surface': '#08080C',
+        'surface-container-lowest': '#050508',
+        'surface-container-low': '#100E16',
+        'surface-container': '#16131E',
+        'surface-container-high': '#1E1A28',
+        'surface-container-highest': '#272233',
+        'on-surface': '#F5F2F8',
+        'on-surface-variant': '#B8B0C4',
+        'outline': '#7D7483',
+        'outline-variant': '#2E2838',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Pixelify Sans"', 'sans-serif'],
+        'headline': ['"Pixelify Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); opacity: 0.55; }
+      50% { transform: translateY(-14px); opacity: 0.85; }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px); opacity: 0.45; }
+      50% { transform: translateY(12px); opacity: 0.78; }
+    }
+    @keyframes waveBreath {
+      0%, 100% { transform: scale(1) translateY(0px); opacity: 0.82; }
+      50% { transform: scale(1.03) translateY(-6px); opacity: 0.95; }
+    }
+    .animate-float-slow {
+      animation: floatSlow 7s ease-in-out infinite;
+    }
+    .animate-float-reverse {
+      animation: floatReverse 9s ease-in-out infinite;
+    }
+    .animate-wave-breath {
+      animation: waveBreath 12s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-float-slow,
+      .animate-float-reverse,
+      .animate-wave-breath {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="relative min-h-screen w-full overflow-hidden flex flex-col justify-between bg-background">
+
+    <!-- Subtle Grain Texture Overlay (Inline SVG Filter) -->
+    <svg class="pointer-events-none fixed inset-0 w-full h-full z-30 opacity-[0.045]" aria-hidden="true">
+      <filter id="aetheris-grain">
+        <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch"></feTurbulence>
+      </filter>
+      <rect width="100%" height="100%" filter="url(#aetheris-grain)"></rect>
+    </svg>
+
+    <!-- Hero 3D Abstract Pink-Purple Wave Background -->
+    <div class="pointer-events-none absolute inset-0 z-0 flex items-center justify-center overflow-hidden" aria-hidden="true">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDUmdrMB_0liMkADpFiYloslrGZ3zZB3PmibZ_Tk3PZk7EtfBf4DrKAXC6-PSouqtLrfJBrYqe7BV1fmPCRlzXRKcgvZBanev8zKasFbtgy4yv-xe9U8fKVuEY2FRuUTmvPCpFwWf4C0xnGX9_71TFomGBJFqUN_0hcj9HPeG_OrHSJslE42JG0cN6rsJu1QDQoFw-FIoM6Z4dlnU5U41kkNvrSQ3opubR_m4B1OL6d8rUBIVTBQw" alt class="w-full max-w-7xl h-full object-cover object-center mix-blend-screen animate-wave-breath opacity-80" data-stitch-original-src="d8af59a1dd9f97ff===../../images/hero_3d_wave.jpg">
+      <!-- Scrim to preserve headline and body contrast over luminous wave -->
+      <div class="absolute inset-0 bg-gradient-to-b from-background/85 via-background/65 to-background/95"></div>
+    </div>
+
+    <!-- Floating Digital Binary Telemetry -->
+    <div class="pointer-events-none absolute inset-0 z-10 overflow-hidden select-none" aria-hidden="true">
+      <span class="hidden sm:block absolute top-[18%] left-[8%] font-mono text-mono-sm text-primary-container/70 tabular-nums animate-float-slow">01001001 01000001</span>
+      <span class="hidden md:block absolute top-[26%] right-[10%] font-mono text-mono-sm text-secondary/65 tabular-nums animate-float-reverse">11010110 10110010</span>
+      <span class="hidden lg:block absolute top-[48%] left-[5%] font-mono text-mono-sm text-on-surface-variant/55 tabular-nums animate-float-reverse">00110101 01110001</span>
+      <span class="hidden lg:block absolute top-[54%] right-[7%] font-mono text-mono-sm text-primary-container/65 tabular-nums animate-float-slow">10101100 00101111</span>
+      <span class="hidden md:block absolute bottom-[28%] left-[14%] font-mono text-mono-sm text-secondary/60 tabular-nums animate-float-slow">01110110 11001001</span>
+      <span class="hidden sm:block absolute bottom-[26%] right-[15%] font-mono text-mono-sm text-on-surface-variant/55 tabular-nums animate-float-reverse">11100010 01010100</span>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="relative z-20 w-full px-page-margin pt-gutter-lg">
+      <div class="max-w-7xl mx-auto">
+        <nav aria-label="Primary" class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-sm rounded-full bg-surface-container/65 backdrop-blur-md border border-outline-variant/70">
+
+          <!-- Brand Logo -->
+          <a href="#home" class="flex items-center gap-gutter-sm text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container rounded-full pr-gutter-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-secondary-container border border-primary-container/40">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3L20 19H15.5L12 12L8.5 19H4L12 3Z" fill="#F5F2F8"></path>
+                <circle cx="12" cy="17" r="2" fill="#C084FC"></circle>
+              </svg>
+            </span>
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Aetheris</span>
+          </a>
+
+          <!-- Desktop Links -->
+          <ul class="hidden md:flex items-center gap-gutter-xl">
+            <li>
+              <a href="#home" class="font-label text-label-lg text-on-surface transition-colors duration-state-change ease-state-change hover:text-primary-container" data-design-text-token="label-lg">Home</a>
+            </li>
+            <li>
+              <a href="#product" class="font-label text-label-lg text-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-on-surface" data-design-text-token="label-lg">Product</a>
+            </li>
+            <li>
+              <a href="#case-studies" class="font-label text-label-lg text-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-on-surface" data-design-text-token="label-lg">Case Studies</a>
+            </li>
+            <li>
+              <a href="#contact" class="font-label text-label-lg text-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-on-surface" data-design-text-token="label-lg">Contact</a>
+            </li>
+          </ul>
+
+          <!-- Right Actions -->
+          <div class="flex items-center gap-gutter-sm">
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-surface-container/70 backdrop-blur-md border border-outline-variant text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container-high hover:border-primary-container/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container">
+              <span data-design-text-token="label-lg">Sign In</span>
+            </button>
+
+            <!-- Mobile Menu Toggle -->
+            <!-- COMPONENT: button-icon -->
+            <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container/70 backdrop-blur-md border border-outline-variant text-on-surface transition-colors duration-state-change ease-state-change hover:bg-surface-container-high hover:border-primary-container/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+            </button>
+          </div>
+
+        </nav>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-nav-drawer" hidden class="md:hidden mt-gutter-sm p-gutter-lg rounded-md bg-surface-container/90 backdrop-blur-md border border-outline-variant/80 flex flex-col gap-gutter-md">
+          <a href="#home" class="font-label text-label-lg text-on-surface py-gutter-xs" data-design-text-token="label-lg">Home</a>
+          <a href="#product" class="font-label text-label-lg text-on-surface-variant py-gutter-xs" data-design-text-token="label-lg">Product</a>
+          <a href="#case-studies" class="font-label text-label-lg text-on-surface-variant py-gutter-xs" data-design-text-token="label-lg">Case Studies</a>
+          <a href="#contact" class="font-label text-label-lg text-on-surface-variant py-gutter-xs" data-design-text-token="label-lg">Contact</a>
+          <div class="pt-gutter-sm border-t border-outline-variant/60">
+            <button type="button" class="w-full inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-lg">
+              <span data-design-text-token="label-lg">Sign In</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Centerpiece -->
+    <main id="home" class="relative z-20 flex-1 flex items-center justify-center px-page-margin py-section">
+      <div class="max-w-4xl mx-auto text-center flex flex-col items-center gap-gutter-lg">
+
+        <!-- Pixel-Style Headline -->
+        <!-- COMPONENT: typography-display -->
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">Intelligence Designed To Evolve</h1>
+
+        <!-- Short Description -->
+        <!-- COMPONENT: typography-body -->
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-md md:text-body-lg text-on-surface/90 text-pretty max-w-prose">Enterprise foundation models built for sub-second reasoning, autonomous execution, and continuous adaptation across your global infrastructure.</p>
+
+        <!-- Primary White Pill CTA -->
+        <div class="pt-gutter-sm">
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg transition-transform duration-state-change ease-state-change hover:scale-[1.02] hover:bg-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container active:scale-[0.98]">
+            <span data-design-text-token="label-lg">Get Started</span>
+          </button>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Bottom Key Metrics Grid -->
+    <footer class="relative z-20 w-full px-page-margin pb-gutter-xl">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+
+          <!-- Metric 1: 120ms Inference Time -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between gap-gutter-sm p-gutter-lg rounded-md bg-surface-container/60 backdrop-blur-md border border-outline-variant/80 transition-colors duration-state-change ease-state-change hover:border-primary-container/50">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-mono text-mono-lg text-on-surface tabular-nums" data-design-text-token="mono-lg">120ms</h2>
+              <span class="material-symbols-outlined text-primary-container text-title-lg" aria-hidden="true">bolt</span>
+            </header>
+            <div>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Inference Time</p>
+            </div>
+          </article>
+
+          <!-- Metric 2: 99.99% Platform Uptime -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between gap-gutter-sm p-gutter-lg rounded-md bg-surface-container/60 backdrop-blur-md border border-outline-variant/80 transition-colors duration-state-change ease-state-change hover:border-primary-container/50">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-mono text-mono-lg text-on-surface tabular-nums" data-design-text-token="mono-lg">99.99%</h2>
+              <span class="material-symbols-outlined text-primary-container text-title-lg" aria-hidden="true">verified_user</span>
+            </header>
+            <div>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Platform Uptime</p>
+            </div>
+          </article>
+
+          <!-- Metric 3: 24/7 Autonomous Runtime -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between gap-gutter-sm p-gutter-lg rounded-md bg-surface-container/60 backdrop-blur-md border border-outline-variant/80 transition-colors duration-state-change ease-state-change hover:border-primary-container/50">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-mono text-mono-lg text-on-surface tabular-nums" data-design-text-token="mono-lg">24/7</h2>
+              <span class="material-symbols-outlined text-primary-container text-title-lg" aria-hidden="true">schedule</span>
+            </header>
+            <div>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Autonomous Runtime</p>
+            </div>
+          </article>
+
+          <!-- Metric 4: 2.4M Context Windows -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between gap-gutter-sm p-gutter-lg rounded-md bg-surface-container/60 backdrop-blur-md border border-outline-variant/80 transition-colors duration-state-change ease-state-change hover:border-primary-container/50">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-mono text-mono-lg text-on-surface tabular-nums" data-design-text-token="mono-lg">2.4M</h2>
+              <span class="material-symbols-outlined text-primary-container text-title-lg" aria-hidden="true">memory</span>
+            </header>
+            <div>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Context Windows</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('mobile-menu-btn');
+      var drawer = document.getElementById('mobile-nav-drawer');
+      if (btn && drawer) {
+        btn.addEventListener('click', function () {
+          var isHidden = drawer.hasAttribute('hidden');
+          if (isHidden) {
+            drawer.removeAttribute('hidden');
+            btn.setAttribute('aria-expanded', 'true');
+          } else {
+            drawer.setAttribute('hidden', '');
+            btn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+
+</body></html>

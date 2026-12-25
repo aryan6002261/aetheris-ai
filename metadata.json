@@ -1,0 +1,6 @@
+{
+  "name": "Aetheris AI",
+  "description": "Enterprise foundation models built for sub-second reasoning, autonomous execution, and continuous adaptation across global infrastructure.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
